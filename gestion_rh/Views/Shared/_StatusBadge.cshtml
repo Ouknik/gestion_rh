@@ -1,0 +1,14 @@
+@model RequestStatus
+
+@switch (Model)
+{
+    case RequestStatus.Approved:
+        <span class="badge bg-success">Approved</span>
+        break;
+    case RequestStatus.Rejected:
+        <span class="badge bg-danger">Rejected</span>
+        break;
+    default:
+        <span class="badge bg-warning text-dark">Pending</span>
+        break;
+}

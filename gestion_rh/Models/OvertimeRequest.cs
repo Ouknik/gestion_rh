@@ -1,0 +1,36 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace gestion_rh.Models;
+
+public class OvertimeRequest
+{
+    public int Id { get; set; }
+
+    [Display(Name = "Employee")]
+    public int EmployeeId { get; set; }
+
+    [DataType(DataType.Date)]
+    public DateTime Date { get; set; }
+
+    [Range(1, 24)]
+    public decimal Hours { get; set; }
+
+    [Required]
+    [StringLength(300)]
+    public string Reason { get; set; } = string.Empty;
+
+    public RequestStatus Status { get; set; } = RequestStatus.Pending;
+
+    [Display(Name = "Approved By Manager")]
+    public int? ApprovedByManagerId { get; set; }
+
+    [Display(Name = "Approved By RH")]
+    public int? ApprovedByRHId { get; set; }
+
+    [Display(Name = "Created At")]
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public Employee? Employee { get; set; }
+    public Employee? ApprovedByManager { get; set; }
+    public Employee? ApprovedByRH { get; set; }
+}

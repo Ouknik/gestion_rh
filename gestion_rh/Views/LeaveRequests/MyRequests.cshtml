@@ -1,0 +1,79 @@
+@model PagedResult<LeaveRequest>
+@{
+    ViewData["Title"] = "My Leave Requests";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">My Leave Requests</h2>
+    <a asp-action="Create" class="btn btn-primary">New Request</a>
+</div>
+
+<div class="alert alert-info">
+    Remaining leave balance: <strong>@(((decimal)(ViewBag.LeaveBalance ?? 0m)).ToString("0.##")) day(s)</strong>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <select name="status" class="form-select">
+            <option value="">All Statuses</option>
+            <option value="Pending" selected="@(ViewBag.Status == "Pending" ? "selected" : null)">Pending</option>
+            <option value="Approved" selected="@(ViewBag.Status == "Approved" ? "selected" : null)">Approved</option>
+            <option value="Rejected" selected="@(ViewBag.Status == "Rejected" ? "selected" : null)">Rejected</option>
+        </select>
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-primary">Filter</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Start</th>
+                <th>End</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Manager Approval</th>
+                <th>RH Approval</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.StartDate.ToShortDateString()</td>
+                <td>@item.EndDate.ToShortDateString()</td>
+                <td>@item.Reason</td>
+                <td><partial name="_StatusBadge" model="item.Status" /></td>
+                <td>
+                    @if (item.ApprovedByManager is not null)
+                    {
+                        <div>@item.ApprovedByManager.FullName</div>
+                        <small class="text-muted">@item.ApprovedByManager.Role?.Name - @item.ApprovedByManager.Position</small>
+                    }
+                    else
+                    {
+                        <span class="text-muted">-</span>
+                    }
+                </td>
+                <td>
+                    @if (item.ApprovedByRH is not null)
+                    {
+                        <div>@item.ApprovedByRH.FullName</div>
+                        <small class="text-muted">@item.ApprovedByRH.Role?.Name - @item.ApprovedByRH.Position</small>
+                    }
+                    else
+                    {
+                        <span class="text-muted">-</span>
+                    }
+                </td>
+                <td>@item.CreatedAt.ToLocalTime().ToString("g")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<partial name="_Pagination" model="Model" />

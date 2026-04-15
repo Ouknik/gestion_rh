@@ -1,0 +1,22 @@
+@model Employee
+@{
+    ViewData["Title"] = "Delete Employee";
+}
+
+<h2 class="text-danger">Delete Employee</h2>
+
+<div class="alert alert-warning">Are you sure you want to delete this employee?</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <p><strong>Name:</strong> @Model.FullName</p>
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>Role:</strong> @Model.Role?.Name</p>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

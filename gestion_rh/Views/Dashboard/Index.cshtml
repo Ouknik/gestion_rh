@@ -1,0 +1,131 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+
+    var total = Model.TotalRequests == 0 ? 1 : Model.TotalRequests;
+    var approvedPercent = Math.Round((Model.ApprovedRequests * 100m) / total, 0);
+    var pendingPercent = Math.Round((Model.PendingRequests * 100m) / total, 0);
+    var rejectedPercent = Math.Round((Model.RejectedRequests * 100m) / total, 0);
+}
+
+<h2 class="app-page-title">Human Resources Management System</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-total">
+            <div class="stat-icon"><i class="bi bi-clipboard-data"></i></div>
+            <div>
+                <div class="stat-title">Total Requests</div>
+                <div class="stat-number">@Model.TotalRequests</div>
+                <div class="stat-sub">This Month</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-pending">
+            <div class="stat-icon"><i class="bi bi-exclamation-lg"></i></div>
+            <div>
+                <div class="stat-title">Pending Requests</div>
+                <div class="stat-number">@Model.PendingRequests</div>
+                <div class="stat-sub">Pending</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-approved">
+            <div class="stat-icon"><i class="bi bi-check-lg"></i></div>
+            <div>
+                <div class="stat-title">Approved Requests</div>
+                <div class="stat-number">@Model.ApprovedRequests</div>
+                <div class="stat-sub">Approved</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-rejected">
+            <div class="stat-icon"><i class="bi bi-x-lg"></i></div>
+            <div>
+                <div class="stat-title">Rejected Requests</div>
+                <div class="stat-number">@Model.RejectedRequests</div>
+                <div class="stat-sub">Rejected</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-xl-8">
+        <div class="card app-panel">
+            <div class="app-panel-header">
+                <h5>Recent Leave Requests</h5>
+                <a asp-controller="LeaveRequests" asp-action="MyRequests">View All</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table mb-0 app-table">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Approved By</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>John Doe</td>
+                            <td>Apr 15, 2024</td>
+                            <td><span class="badge bg-warning">Pending</span></td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>Emma Smith</td>
+                            <td>Apr 10, 2024</td>
+                            <td><span class="badge bg-success">Approved</span></td>
+                            <td>Michael (Manager)</td>
+                        </tr>
+                        <tr>
+                            <td>Alex Brown</td>
+                            <td>Apr 8, 2024</td>
+                            <td><span class="badge bg-danger">Rejected</span></td>
+                            <td>Lisa (RH)</td>
+                        </tr>
+                        <tr>
+                            <td>Sophie Lee</td>
+                            <td>Apr 5, 2024</td>
+                            <td><span class="badge bg-success">Approved</span></td>
+                            <td>David (Manager)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4 d-flex flex-column gap-3">
+        <div class="card app-panel">
+            <div class="card-body">
+                <h5 class="mb-3">Add New Request</h5>
+                <a asp-controller="LeaveRequests" asp-action="Create" class="btn btn-primary w-100 mb-2 app-action-btn">
+                    <i class="bi bi-calendar-plus"></i> Submit Leave Request
+                </a>
+                <a asp-controller="OvertimeRequests" asp-action="Create" class="btn btn-secondary w-100 app-action-btn">
+                    <i class="bi bi-clock"></i> Submit Overtime Request
+                </a>
+            </div>
+        </div>
+
+        <div class="card app-panel">
+            <div class="card-body">
+                <h5 class="mb-3">Approval Overview</h5>
+                <div class="approval-wrap">
+                    <div class="approval-donut" style="--approved:@approvedPercent;--pending:@pendingPercent;--rejected:@rejectedPercent"></div>
+                    <ul class="approval-list">
+                        <li><span class="dot dot-approved"></span> Approved @approvedPercent%</li>
+                        <li><span class="dot dot-pending"></span> Pending @pendingPercent%</li>
+                        <li><span class="dot dot-rejected"></span> Rejected @rejectedPercent%</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,63 @@
+@model RhEmployeesIndexViewModel
+@{
+    ViewData["Title"] = "Employees Overview";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Employees Overview</h2>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input name="search" value="@Model.Search" class="form-control" placeholder="Search by name, email or department" />
+    </div>
+    <div class="col-md-2 d-grid">
+        <button class="btn btn-outline-primary" type="submit">Search</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Employee</th>
+                <th>Department</th>
+                <th>Position</th>
+                <th>Role</th>
+                <th>Leave Balance</th>
+                <th>Pending</th>
+                <th>Approved</th>
+                <th>Rejected</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.PagedEmployees.Items.Count == 0)
+            {
+                <tr>
+                    <td colspan="8" class="text-center text-muted">No employees found.</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var item in Model.PagedEmployees.Items)
+                {
+                    <tr>
+                        <td>
+                            <div class="fw-semibold">@item.FullName</div>
+                            <small class="text-muted">@item.Email</small>
+                        </td>
+                        <td>@item.Department</td>
+                        <td>@item.Position</td>
+                        <td>@item.RoleName</td>
+                        <td>@item.LeaveBalanceDays.ToString("0.##") day(s)</td>
+                        <td><span class="badge bg-warning">@item.TotalPending</span></td>
+                        <td><span class="badge bg-success">@item.TotalApproved</span></td>
+                        <td><span class="badge bg-danger">@item.TotalRejected</span></td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<partial name="_Pagination" model="Model.PagedEmployees" />
